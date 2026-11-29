@@ -19,3 +19,9 @@
 - Logic programing from blade template
 - POO in Laravel and blade
 ```
+
+3. Up project using Docker and Laravel Sail.
+```
+- Create composer with Sail
+- Up containers in docker with Sail's config
+```
