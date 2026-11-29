@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('page_title')</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{{ asset('assets/bootstrap/css/bootstrap.min.css') }}">
 </head>
 <body>
-    <h1>Texto top no layout</h1>
 
-    <!-- Injeçao de conteudo baseado no layout, com o yield -->
+    @include('layouts.navbar')
+
     @yield('content')
 
-    <h1>Texto bottom no layout</h1>
+    <!-- Bootstrap JS -->
+     <script src="{{ asset('assets/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 </body>
 </html>
