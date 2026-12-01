@@ -25,3 +25,13 @@
 - Create composer with Sail
 - Up containers in docker with Sail's config
 ```
+
+4. Learning components with Blade Template.
+```
+- Create components with artisan
+- Learning for components and yours exclusive methods
+- Working for components layouts and yours heritages
+- Learning slots and how passing into inside the components
+- Learning how passing variables values in the components
+- Short passage and complete passage the slots
+```
