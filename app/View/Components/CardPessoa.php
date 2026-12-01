@@ -11,7 +11,7 @@ class CardPessoa extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct(public string $peopleName, public array $peopleLanguages)
+    public function __construct(public string $person, public array $languages)
     {
         //
     }

@@ -5,7 +5,7 @@
     @foreach ($people_languages as $person => $languages)
 
     {{-- Component --}}
-    <x-card-pessoa :peopleName="$person" :peopleLanguages="$languages" />
+    <x-card-pessoa :$person :$languages />
 
     @endforeach
 
