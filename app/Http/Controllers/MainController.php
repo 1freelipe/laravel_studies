@@ -17,8 +17,7 @@ class MainController
             ],
             'Joao' => [
                 'Portugues',
-                'Espanhol',
-                'Italiano'
+                'Espanhol'
             ],
             'Maria' => [
                 'Portugues',
