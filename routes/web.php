@@ -7,5 +7,6 @@ Route::get('/', function () {
     return view('layouts.main_layout');
 });
 
-// Criando a rota que chama o controller e renderiza a view home
-Route::get('/show', [MainController::class, 'showPage'])->name('show');
+Route::view('/home', 'home');
+Route::view('/about', 'about');
+Route::view('/contact', 'contact');
