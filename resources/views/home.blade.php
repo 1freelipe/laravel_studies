@@ -1,13 +1,14 @@
 @extends('layouts.main_layout')
 @section('content')
-    <h1>Texto que faz parte da view e da página</h1>
 
-    {{-- Renderizar o component --}}
-    <x-my-component message='Hello World! de dentro do component'/>
+<div class="text-center">
+    @foreach ($people_languages as $person => $languages)
 
-    {{-- Renderizar o component admin dentro de uma outra pasta --}}
-    <x-admin.admin-card :name='$name' test='Teste'/>
-    <h3>Este é o conteúdo da view</h3>
+    {{-- Component --}}
+    <x-card-pessoa :peopleName="$person" :peopleLanguages="$languages" />
 
-    <p>{{ $name }}</p>
+    @endforeach
+
+</div>
+
 @endsection
