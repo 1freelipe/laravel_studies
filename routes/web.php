@@ -6,4 +6,4 @@ Route::get('/', function () {
     return view('layouts.main_layout');
 });
 
-Route::view('home', 'home');
+Route::view('home', 'home', ['name' => 'Felipe Rodrigues Teixeira']);
