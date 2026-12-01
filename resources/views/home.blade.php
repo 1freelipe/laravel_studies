@@ -12,11 +12,17 @@
 </div>
 
 {{-- Components and Slots --}}
-<div>
+{{-- <div>
     <h3 class="text-info">Como funciona um slot?</h3>
     <x-othercard>
         <h1 class="text-danger">Este é o conteudo do slot!!</h1>
     </x-othercard>
-</div>
+</div> --}}
+
+<x-multi-slot>
+    <x-slot:title>Este é o titulo do slot</x-slot>
+    <x-slot:content>Este é o conteudo do slot</x-slot>
+    <x-slot:footer>Este é o rodape do slot</x-slot>
+</x-multi-slot>
 
 @endsection
