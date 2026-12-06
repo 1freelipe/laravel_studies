@@ -35,3 +35,11 @@
 - Learning how passing variables values in the components
 - Short passage and complete passage the slots
 ```
+
+5. Learning to databases
+```
+- Learning conect to external databases and uses SGBD systems
+
+```
+
+
