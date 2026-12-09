@@ -38,8 +38,10 @@
 
 5. Learning to databases
 ```
-- Learning conect to external databases and uses SGBD systems
-
+- Learning connect to external databases and uses SGBD systems
+- Learning for migrations and migrate
+- Learning for change columns, add columns and drop tables
+- Learning about for change constraints in columns
 ```
 
 
