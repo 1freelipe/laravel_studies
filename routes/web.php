@@ -8,7 +8,7 @@ Route::get('/', function(){
         DB::connection()->getPdo();
         echo "Conexão com a base de dados: " . DB::connection()->getDatabaseName();
     } catch (\Exception $e) {
-        die("Não foi possivel conectar com a base de dados. Erro: " . $e);
+        die("Não foi possivel conectar com a base de dados. Erro: " . $e->getMessage());
     }
 
 });
