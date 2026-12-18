@@ -42,6 +42,8 @@
 - Learning for migrations and migrate
 - Learning for change columns, add columns and drop tables
 - Learning about for change constraints in columns
+- Learning about seeds and seeding tables with datas
+- Learning for reset and refresh migrates and seeds
 ```
 
 
