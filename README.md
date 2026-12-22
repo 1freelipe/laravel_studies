@@ -46,4 +46,6 @@
 - Learning for reset and refresh migrates and seeds
 ```
 
+6. Learning for Laravel Query Builder
+
 
