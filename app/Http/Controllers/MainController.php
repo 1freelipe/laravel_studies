@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -173,13 +174,41 @@ class MainController extends Controller{
     // }
 
     // SELECT * FROM products WHERE price > 50 OR product_name LIKE "A%"
-    public function index(){
-        $results = DB::table('products')
-                    ->where('price', ">", 80)
-                    ->orWhere('product_name', 'like', '$A')
-                    ->get();
+    // public function index(){
+    //     $results = DB::table('products')
+    //                 ->where('price', ">", 80)
+    //                 ->orWhere('product_name', 'like', '$A')
+    //                 ->get();
 
-        $this->showDataTable($results);
+    //     $this->showDataTable($results);
+    // }
+
+    // public function index(){
+    //     $products = DB::table('products')
+    //                 ->where([
+    //                     ['price', '>', 80],
+    //                     ['product_name', 'like', '%A']
+    //                 ])->get();
+
+    //     $this->showDataTable($products);
+    // }
+
+    // select with anonymous function
+    public function index(){
+        $products = DB::table('products')
+                    ->where('price', ">", 80)
+                    ->orWhere(function(Builder $query) {
+                        $query->where('product_name', 'Banana')
+                        ->orWhere('product_name', 'Cereja');
+                    })->get();
+
+        $this->showDataTable($products);
+    }
+
+    private function showData($data){
+        echo '<pre>';
+        print_r($data);
+        echo '<pre>';
     }
 
     private function showDataTable(Object $data){
