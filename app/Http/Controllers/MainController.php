@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -250,7 +251,7 @@ class MainController extends Controller{
     // }
 
     // agregates datas
-    public function index(){
+    // public function index(){
         // $count = DB::table('products')
         //         ->count();
         // $maxPrice = DB::table('products')->max('price');
@@ -268,12 +269,62 @@ class MainController extends Controller{
         // ]);
         // echo '<pre>';
 
-        $results = DB::table('products')
-                    ->orderBy('price', 'asc')
-                    ->limit(3)
-                    ->get();
+    //     $results = DB::table('products')
+    //                 ->orderBy('price', 'asc')
+    //                 ->limit(3)
+    //                 ->get();
 
-        $this->showDataTable($results);
+    //     $this->showDataTable($results);
+    // }
+
+    public function index() {
+        // INSERT
+        // add a new client
+        // $new_client = [
+        //     'client_name' => 'Felipe Rodrigues',
+        //     'email' => 'felipe.rodrigues@email.com'
+        // ];
+
+        // DB::table('clients')
+        //         ->insert([
+        //             'client_name' => 'Felipe Rodrigues Teixeira',
+        //             'email' => 'felipe.rodrigues2@email.com'
+        //         ]);
+
+        // add more clients
+        // DB::table('clients')
+        //     ->insert([
+        //         [
+        //             'client_name' => 'Cliente 1',
+        //             'email' => 'cliente1@email.com',
+        //             'created_at' => Carbon::now()
+        //         ],
+        //         [
+        //             'client_name' => 'Cliente 2',
+        //             'email' => 'cliente2@email.com',
+        //             'created_at' => Carbon::now()
+        //         ]
+        //     ]);
+
+
+        // UPDATE
+        // DB::table('clients')
+        //     ->where('id', 1)
+        //     ->update([
+        //         'client_name' => 'Lauro Tereso Nunes'
+        //     ]);
+
+        // HARD DELETE
+        // DB::table('clients')
+        //     ->where('id', 10)
+        //     ->delete();
+
+        // SOFT DELETE
+        // DB::table('clients')
+        //     ->where('id', 11)
+        //     ->update([
+        //         'deleted_at' => Carbon::now()
+        //     ]);
     }
 
     private function showData($data){
