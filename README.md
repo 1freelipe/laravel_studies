@@ -55,3 +55,5 @@
 - Aggregated values with query builder
 ```
 
+7. Learning the Eloquent ORM
+
