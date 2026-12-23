@@ -47,5 +47,11 @@
 ```
 
 6. Learning for Laravel Query Builder
-
+```
+- Query builder and your methods
+- Queries with Where condition
+- Queries with LIKE condition
+- CRUD methods with query builder
+- Aggregated values with query builder
+```
 
