@@ -5,38 +5,130 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-class MainController extends Controller
-{
+class MainController extends Controller{
+//     public function index() {
+//         // show all datas for a table
+//         $clients = DB::table('clients')->get();
+//         $this->showDataTable($clients);
+//     }
+
+//     private function showData(Object $data){
+//         echo '<pre>';
+//         print_r($data);
+//         echo '<pre>';
+//     }
+
+//     private function showDataTable(Object $data){
+//         echo '<table border="1"';
+//         // header
+//         echo '<tr>';
+//             foreach ($data[0] as $key => $value) {
+//                 echo '<th>' . $key . '</th>';
+//             }
+//         echo '</tr>';
+
+//         echo '<tbody>';
+//             foreach ($data as $row) {
+//                 echo '<tr>';
+//                 foreach ($row as $key => $value) {
+//                     echo '<th>' . $value . '</th>';
+//                 }
+//                 echo '</tr>';
+//             }
+//         echo '</tbody>';
+
+//         echo '</table>';
+//     }
+
+    // // to present to array
+    // public function index() {
+    //     $clients = DB::table('clients')->get()->toArray();
+    //     $this->showData($clients);
+    // }
+
+    // to present to array the associative arrays
+    // public function index() {
+    //     $results = DB::table('products')->get()->map(function($item) {
+    //         return (array) $item;
+    //     });
+
+    //     $this->showData($results->all());
+    // }
+
+    // to present data for results
+    // public function index(){
+    //     $products = DB::table('products')->get();
+    //     foreach ($products as $product) {
+    //         echo $product->product_name . '<br>';
+    //     }
+    // }
+
+    // some columns
+    // public function index() {
+    //     $products = DB::table('products')->get(['product_name', 'price']);
+
+    //     $this->showDataTable($products);
+    // }
+
+    // private function showData(Array $data) {
+    //     echo '<pre>';
+    //     print_r($data);
+    //     echo '<pre>';
+    // }
+
+    // private function showDataTable(Object $data){
+    //     echo '<table border="1"';
+    //     // header
+    //     echo '<tr>';
+    //         foreach ($data[0] as $key => $value) {
+    //             echo '<th>' . $key . '</th>';
+    //         }
+    //     echo '</tr>';
+
+    //     echo '<tbody>';
+    //         foreach ($data as $row) {
+    //             echo '<tr>';
+    //             foreach ($row as $key => $value) {
+    //                 echo '<th>' . $value . '</th>';
+    //             }
+    //             echo '</tr>';
+    //         }
+    //     echo '</tbody>';
+
+    //     echo '</table>';
+    // }
+
+    // pluck - to obtain simple datas in the specific column
+    // public function index() {
+    //     $results = DB::table('products')->pluck('product_name');
+
+    //     $this->showData($results->all());
+    // }
+
+    // first line and last line
+    // public function index() {
+    //     $products = DB::table('products')->get()->first();
+    //     $products1 = DB::table('products')->get()->last();
+
+    //     $this->showData($products, $products1);
+    // }
+
+    // private function showData(Object $data, Object $data1) {
+    //     echo '<pre>';
+    //     print_r($data);
+    //     print_r($data1);
+    //     echo '<pre>';
+    // }
+
     public function index() {
-        $clients = DB::table('clients')->get();
-        $this->showDataTable($clients);
+        $results = DB::table('products')->find(11);
+
+        $this->showData($results);
     }
 
     private function showData(Object $data){
         echo '<pre>';
         print_r($data);
         echo '<pre>';
-    }
-
-    private function showDataTable(Object $data){
-        echo '<table border="1"';
-        // header
-        echo '<tr>';
-            foreach ($data[0] as $key => $value) {
-                echo '<th>' . $key . '</th>';
-            }
-        echo '</tr>';
-
-        echo '<tbody>';
-            foreach ($data as $row) {
-                echo '<tr>';
-                foreach ($row as $key => $value) {
-                    echo '<th>' . $value . '</th>';
-                }
-                echo '</tr>';
-            }
-        echo '</tbody>';
-
-        echo '</table>';
     }
 }
