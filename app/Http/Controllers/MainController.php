@@ -120,15 +120,87 @@ class MainController extends Controller{
     //     echo '<pre>';
     // }
 
-    public function index() {
-        $results = DB::table('products')->find(11);
+    // public function index() {
+    //     $results = DB::table('products')->find(11);
 
-        $this->showData($results);
+    //     $this->showData($results);
+    // }
+
+    // private function showData(Object $data){
+    //     echo '<pre>';
+    //     print_r($data);
+    //     echo '<pre>';
+    // }
+
+    // // select with where
+    // public function index() {
+    //     $products = DB::table('products')->where('id', ">=", 10)->get();
+
+    //     $this->showData($products);
+    // }
+
+    // private function showData(Object $data){
+    //     echo '<pre>';
+    //     print_r($data);
+    //     echo '<pre>';
+    // }
+
+    // public function index(){
+    //     $products = DB::table('products')
+    //             ->select('product_name', 'price')
+    //             ->get();
+
+    //     $this->showDataTable($products);
+    // }
+
+    // // SELECT * FROM products WHERE price > 50
+    // public function index(){
+    //     $products = DB::table('products')
+    //                 ->where('price', ">", 50)
+    //                 ->get();
+
+    //     $this->showDataTable($products);
+    // }
+
+    // // SELECT * FROM products WHERE price > 50 AND product_name LIKES "A%"
+    // public function index(){
+    //     $products = DB::table('products')
+    //                 ->where('price', ">", 50)
+    //                 ->where('product_name', 'like', 'A%')
+    //                 ->get();
+
+    //     $this->showDataTable($products);
+    // }
+
+    // SELECT * FROM products WHERE price > 50 OR product_name LIKE "A%"
+    public function index(){
+        $results = DB::table('products')
+                    ->where('price', ">", 80)
+                    ->orWhere('product_name', 'like', '$A')
+                    ->get();
+
+        $this->showDataTable($results);
     }
 
-    private function showData(Object $data){
-        echo '<pre>';
-        print_r($data);
-        echo '<pre>';
+    private function showDataTable(Object $data){
+        echo '<table border="1"';
+        // header
+        echo '<tr>';
+            foreach ($data[0] as $key => $value) {
+                echo '<th>' . $key . '</th>';
+            }
+        echo '</tr>';
+
+        echo '<tbody>';
+            foreach ($data as $row) {
+                echo '<tr>';
+                foreach ($row as $key => $value) {
+                    echo '<th>' . $value . '</th>';
+                }
+                echo '</tr>';
+            }
+        echo '</tbody>';
+
+        echo '</table>';
     }
 }
