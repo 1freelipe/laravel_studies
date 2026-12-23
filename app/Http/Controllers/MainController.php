@@ -194,15 +194,59 @@ class MainController extends Controller{
     // }
 
     // select with anonymous function
-    public function index(){
-        $products = DB::table('products')
-                    ->where('price', ">", 80)
-                    ->orWhere(function(Builder $query) {
-                        $query->where('product_name', 'Banana')
-                        ->orWhere('product_name', 'Cereja');
-                    })->get();
+    // public function index(){
+    //     $products = DB::table('products')
+    //                 ->where('price', ">", 80)
+    //                 ->orWhere(function(Builder $query) {
+    //                     $query->where('product_name', 'Banana')
+    //                     ->orWhere('product_name', 'Cereja');
+    //                 })->get();
 
-        $this->showDataTable($products);
+    //     $this->showDataTable($products);
+    // }
+
+    // select with not like
+    // public function index(){
+    //     $products = DB::table('products')
+    //                 ->where('product_name', 'not like', 'A%')
+    //                 ->get();
+
+    //     $this->showDataTable($products);
+    // }
+
+    // public function index(){
+    //     $products = DB::table('products')
+    //                 ->whereNot('product_name', 'like', 'A%')
+    //                 ->get();
+
+    //     $this->showDataTable($products);
+    // }
+
+    // public function index(){
+    //     $results = DB::table('clients')
+    //                 ->where('email', 'like', '%tr%')
+    //                 ->orWhere('client_name', 'like', '%tr%')
+    //                 ->get();
+
+    //     $this->showDataTable($results);
+    // }
+
+    public function index(){
+        // $results = DB::table('clients')
+        //             ->whereAny(['client_name', 'email'], 'like', '%cl%')
+        //             ->get();
+
+        // $this->showDataTable($results);
+
+        // $results = DB::table('products')
+        //         ->whereBetween('price', [25, 50])
+        //         ->get();
+
+        $results = DB::table('products')
+                    ->whereIn('id', [1, 2, 3])
+                    ->get();
+
+        $this->showDataTable($results);
     }
 
     private function showData($data){
