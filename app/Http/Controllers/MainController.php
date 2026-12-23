@@ -231,7 +231,7 @@ class MainController extends Controller{
     //     $this->showDataTable($results);
     // }
 
-    public function index(){
+    // public function index(){
         // $results = DB::table('clients')
         //             ->whereAny(['client_name', 'email'], 'like', '%cl%')
         //             ->get();
@@ -242,8 +242,35 @@ class MainController extends Controller{
         //         ->whereBetween('price', [25, 50])
         //         ->get();
 
+    //     $results = DB::table('products')
+    //                 ->whereIn('id', [1, 2, 3])
+    //                 ->get();
+
+    //     $this->showDataTable($results);
+    // }
+
+    // agregates datas
+    public function index(){
+        // $count = DB::table('products')
+        //         ->count();
+        // $maxPrice = DB::table('products')->max('price');
+        // $minPrice = DB::table('products')->min('price');
+        // $avgPrice = DB::table('products')->avg('price');
+        // $sumPrices = DB::table('products')->sum('price');
+
+        // echo '<pre>';
+        // print_r([
+        //     'count' => $count,
+        //     'maxPrice' => $maxPrice,
+        //     'minPrice' => $minPrice,
+        //     'average' => $avgPrice,
+        //     'sumPrices' => $sumPrices
+        // ]);
+        // echo '<pre>';
+
         $results = DB::table('products')
-                    ->whereIn('id', [1, 2, 3])
+                    ->orderBy('price', 'asc')
+                    ->limit(3)
                     ->get();
 
         $this->showDataTable($results);
